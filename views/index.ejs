@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title><%= title%></title>
+	</head>
+	<body>
+		<h1>Mini Message Board</h1>
+		<button><a href="/new">Create a new message</a></button>
+		<ul>
+			<% messages.forEach(message => { %>
+			<li>
+				<strong><%= message.user %>:</strong> <%= message.text %>
+				<em>(<%= message.added.toLocaleString() %>)</em>
+				<form action="/" method="POST">
+					<input
+						type="hidden"
+						name="messageAuthor"
+						value="<%= message.user %>"
+					/>
+					<input type="hidden" name="messageText" value="<%= message.text %>" />
+					<input
+						type="hidden"
+						name="messageAdded"
+						value="<%= message.added %>"
+					/>
+					<button type="submit">Open</button>
+				</form>
+			</li>
+			<% }) %>
+		</ul>
+	</body>
+</html>

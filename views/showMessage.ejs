@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Message from: <%= currentMessage.user %></title>
+	</head>
+	<body>
+		<h1>Message Details</h1>
+		<p><strong>Author:</strong> <%= currentMessage.user %></p>
+		<p><strong>Message:</strong> <%= currentMessage.text %></p>
+		<p>
+			<strong>Added on:</strong> <%= currentMessage.added.toLocaleString() %>
+		</p>
+		<button><a href="/">Back to Message Board</a></button>
+	</body>
+</html>
