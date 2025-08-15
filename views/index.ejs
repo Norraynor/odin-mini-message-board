@@ -11,20 +11,18 @@
 		<ul>
 			<% messages.forEach(message => { %>
 			<li>
-				<strong><%= message.user %>:</strong> <%= message.text %>
+				<%=message.id %>
+				<strong><%= message.username %>:</strong> <%= message.message %>
 				<em>(<%= message.added.toLocaleString() %>)</em>
-				<form action="/" method="POST">
-					<input
+				<form action="/showMessage/<%= message.id %>" method="GET">
+					<!-- <input type="hidden" name="id" value="<%= message.id %>" /> -->
+					<!-- <input
 						type="hidden"
-						name="messageAuthor"
-						value="<%= message.user %>"
+						name="username"
+						value="<%= message.username %>"
 					/>
-					<input type="hidden" name="messageText" value="<%= message.text %>" />
-					<input
-						type="hidden"
-						name="messageAdded"
-						value="<%= message.added %>"
-					/>
+					<input type="hidden" name="message" value="<%= message.message %>" />
+					<input type="hidden" name="added" value="<%= message.added %>" /> -->
 					<button type="submit">Open</button>
 				</form>
 			</li>
